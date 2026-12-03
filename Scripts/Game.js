@@ -618,6 +618,13 @@ var ticksPerSecond=20,game,GameController=function()
 		this.CheckAchievements();
 		this.CheckSave()
 	}
+	,n.prototype.MutationDifference=function(critter)
+		{
+		// Total mutations of a hatchery critter compared with its queen or king: positive is more, negative is fewer
+		if(critter.job!==1)return 0;
+		var parent=critter.gender===0?this.mother():this.father();
+		return critter.totalMutations-parent.totalMutations
+	}
 	,n.prototype.UpdateProduction=function()
 		{
 		for(var t,i,r,u=0,n=0;

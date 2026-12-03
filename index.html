@@ -656,6 +656,14 @@
                             <br /><br />
                             <h4>Release Notes</h4>
                             <p>
+                                <strong>1.2 - Dec 3rd, 2026</strong><br />
+                                <ul>
+                                    <li>Hatchery critters are highlighted when they have more or fewer total mutations than their queen or king</li>
+                                    <li>Mounds can be upgraded to size 10</li>
+                                    <li>Raised the trait cap to 999,999</li>
+                                    <li>Fixed a broken star image on the war map</li>
+                                    <li>Fixed typos</li>
+                                </ul>
                                 <strong>1.1.4 - Sep 9th, 2014</strong><br />
                                 <ul>
                                     <li>Fixed Heir Mound cost</li>
@@ -898,7 +906,7 @@
                 <div data-bind="style: { width: healthPercentage }">&nbsp;</div>
             </td>
         </tr>
-        <tr class="critterRow" data-bind="css: { selected: isSelected, alt: $index()%2, newest: $root.newestBorn() === id}">
+        <tr class="critterRow" data-bind="css: { selected: isSelected, alt: $index()%2, newest: $root.newestBorn() === id, moreMutations: $root.MutationDifference($data) > 0, fewerMutations: $root.MutationDifference($data) < 0}">
             <td style="width: 40px;">
                 <img class="image" data-bind="visible: isSelected" src="Content/icons/tick.png" />
                 <img class="image" data-bind="visible: isLocked" src="Content/icons/lock.png" />
@@ -907,6 +915,9 @@
             </td>
             <td class="tipped traitcell" data-bind="attr: { 'data-tipped-options': 'inline: ' + '\'critter_tip_' + id + '_score\''}">
                 <div class="trait" data-bind="text: gameFormatNumber(score), css: { higher: (job === 1 && ((gender === 0 && score> $root.mother().score) || (gender === 1 && score > $root.father().score))) || (job === 5 && ((gender === 0 && score> $root.princess().score) || (gender === 1 && score > $root.prince().score))), lower: (job === 1 && ((gender === 0 && score < $root.mother().score) || (gender === 1 && score < $root.father().score))) || (job === 5 && ((gender === 0 && score < $root.princess().score) || (gender === 1 && score < $root.prince().score))) }"></div>
+                <!-- ko if: $root.MutationDifference($data) !== 0 -->
+                <div class="mutationBadge" data-bind="text: ($root.MutationDifference($data) > 0 ? '+' : '') + $root.MutationDifference($data) + ' mut.'"></div>
+                <!-- /ko -->
                 <!-- ko template: { name: 'scoreTip', data: $data } -->
                 <!-- /ko -->
             </td>

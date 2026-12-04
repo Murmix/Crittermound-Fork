@@ -1,0 +1,125 @@
+/* Dark mode. These rules only apply when dark mode is switched on in the How To Play tab.
+   Each one replaces a light colour from Site.min.css. */
+
+/* Page */
+html.dark{color-scheme:dark;background-color:#16171a}
+html.dark body,html.dark table{color:#ddd}
+html.dark a{color:#7ab8ff}
+html.dark .noborder{background-color:#202225!important}
+html.dark .tableheader,html.dark h4{color:#eee!important}
+html.dark .modal{background-color:#202225;border-color:#777}
+
+/* The production diagram has a white background: flip it to black, then let the page show through */
+html.dark img[src*="Production.png"]{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+
+/* Tooltips */
+html.dark .tpd-tooltip .tpd-content{color:#ddd}
+html.dark .tpd-tooltip .tpd-background-content{background-color:#202225}
+html.dark .tpd-tooltip .tpd-background{border-color:#777}
+html.dark .tpd-tooltip .tpd-stem-border{background-color:#777;border-right-color:#777}
+html.dark .tpd-tooltip .tpd-stem-triangle{border-right-color:#202225}
+
+/* Text colours */
+html.dark .dim{color:#6f7278}
+html.dark .higher{color:#3ddc3d!important}
+html.dark .lower{color:#ff7070!important}
+html.dark .recessive{color:#5cc0ea}
+html.dark .dominate{color:#a8a0ff}
+html.dark .recessive.flaw{color:#d99090!important}
+html.dark .dominate.flaw{color:#ff7070!important}
+
+/* Tabs */
+html.dark div.tabcontents{background-color:#202225;border-color:#4a4d52}
+html.dark ul.tabs li a{background-color:#2c2f34;border-color:#4a4d52;color:#ddd!important}
+html.dark ul.tabs li.female a{background-color:#6b3440}
+html.dark ul.tabs li.male a{background-color:#2c4a70}
+html.dark ul.tabs li.mine a{background-color:#5f5038}
+html.dark ul.tabs li.army a{background-color:#43464c}
+html.dark ul.tabs li.achievement a{background-color:#2a2a8c}
+html.dark ul.tabs li.army.battle a{background-color:#8b0000}
+html.dark ul.tabs li.selected a{background-color:#202225;border-bottom-color:#202225;color:#fff!important}
+
+/* Buttons */
+html.dark button{background-color:#3a3d42;border-color:#6a6d72;color:#eee}
+html.dark button.female{background-color:#7d3d4b}
+html.dark button.male{background-color:#34588a}
+html.dark button.mine{background-color:#6b5a3f}
+html.dark button.army{background-color:#4c5057}
+html.dark button.army.battle{background-color:#2c2f34;color:#888}
+html.dark button.recycle{background-color:#0b5c0b}
+html.dark button.upgrade{background-color:#2f6b36}
+html.dark button.war.unlocked{background-color:#7a1414}
+html.dark button:disabled{opacity:.5}
+
+/* Critter tables */
+html.dark table.critter td{border-color:#4a4d52}
+html.dark table.critter td:hover{background-color:#45452e}
+html.dark table.critter th{background-color:#6b5426;border-color:#4a4d52;color:#eee}
+html.dark table.critter.male th{background-color:#2c4a70}
+html.dark table.critter.female th{background-color:#6b3440}
+html.dark table.critter.carrier th{background-color:#6e4636}
+html.dark table.critter.mine th{background-color:#5f5038}
+html.dark table.critter.farm th{background-color:#4a5c31}
+html.dark table.critter.factory th{background-color:#4b4673}
+html.dark table.critter.army th{background-color:#43464c}
+html.dark table.critter.enemyarmy th{background-color:#7a1414}
+html.dark table.critter.carrier td.carry{background-color:#4a352c!important}
+html.dark table.critter.mine td.mine{background-color:#463d2e!important}
+html.dark table.critter.farm td.farm{background-color:#38432a!important}
+html.dark table.critter.factory td.factory{background-color:#35324f!important}
+
+/* Critter rows */
+html.dark table.critter tr.alt{background-color:#2a2d31}
+html.dark table.critter tr.moreMutations{background-color:#37326a}
+html.dark table.critter tr.fewerMutations{background-color:#472a2d}
+html.dark table.critter tr.defender{background-color:#472a2d}
+html.dark table.critter tr.defender .defendTrait{background-color:#7a3b3b}
+html.dark table.critter tr.attacker{background-color:#24472a}
+html.dark table.critter tr.attacker .attackTrait{background-color:#2f6e38}
+html.dark table.critter tr.newest{background-color:#544a26!important}
+html.dark table.critter tr.newest td.noborder{background-color:#202225!important}
+html.dark table.critter tr.selected{background-color:#24502c!important}
+html.dark table.critter tr.dead td{border-color:#3a3d42}
+html.dark table.critter tr.moreMutations td:first-child{box-shadow:inset 6px 0 0 #9a90ff}
+html.dark table.critter tr.fewerMutations td:first-child{box-shadow:inset 6px 0 0 #a85c5c}
+html.dark table.critter .mutationBadge{background-color:#6a5fd0}
+html.dark table.critter tr.fewerMutations .mutationBadge{background-color:#6b3535;color:#ffd0d0}
+
+/* Health and progress bars */
+html.dark table.critter td.health div{background-color:#2e9e2e}
+html.dark table.critter.male td.health div{background-color:#4f7be0!important}
+html.dark table.critter.female td.health div{background-color:#cc4a62!important}
+html.dark table.critter.carrier td.health div{background-color:#b8683f!important}
+html.dark table.critter.mine td.health div{background-color:#a08a68!important}
+html.dark table.critter.farm td.health div{background-color:#8ba862!important}
+html.dark table.critter.factory td.health div{background-color:#8f87bd!important}
+html.dark table.critter tr.defenderHealth div{background-color:#d03030!important}
+html.dark .progressbarborder{border-color:#6a6d72}
+html.dark .progressbarborder .progressbar.boy{background-color:#4a79b0}
+html.dark .progressbarborder .progressbar.girl{background-color:#b05a70}
+html.dark .progressbarborder .progressbar.mine{background-color:#8a7550}
+html.dark .progressbarborder .progressbar.army{background-color:#9a9da3}
+html.dark .progressbarborder .progressbar.enemy{background-color:#a02020}
+
+/* Achievements */
+html.dark div.achievement{background-color:#2a2d31;border-color:#43464c;color:#85888e}
+html.dark div.achievement.unlocked{background-color:#34487a;border-color:#7f9ad0;color:#fff}
+
+/* War map */
+html.dark table.map td{background-color:#2a2d31;border-color:#16171a;color:#fff}
+html.dark table.map td.unlocked{background-color:#666a70}
+html.dark table.map td.unlocked:hover{background-color:#8a8e94}
+html.dark table.map td.clear1{background-color:#346b49}
+html.dark table.map td.clear2{background-color:#2c6b37}
+html.dark table.map td.clear3{background-color:#3d6a30}
+html.dark table.map td.clear4{background-color:#476a31}
+html.dark table.map td.clear5{background-color:#516a31}
+html.dark table.map td.clear6{background-color:#5b6a40}
+html.dark table.map td.clear7{background-color:#615423}
+html.dark table.map td.clear8{background-color:#6b4e2a}
+html.dark table.map td.clear9{background-color:#824838}
+html.dark table.map td.clear10{background-color:#8a3f29}
+html.dark table.map td.clear11{background-color:#6d454c}
+html.dark table.map td.clear12{background-color:#652f39}
+html.dark table.map td.clear13{background-color:#8d2e41}
+html.dark table.map td.clear14{background-color:#780018}

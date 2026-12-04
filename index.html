@@ -13,6 +13,7 @@
     <script src="Scripts/jquery.simplemodal.1.4.4.min.js"></script>
     <link href="Content/Site.min.css" rel="stylesheet" />
     <link href="Content/tipped.css" rel="stylesheet" />
+    <link href="Content/dark.css" rel="stylesheet" />
 
     <meta name="description" content="Casual Incrimental Broswer Game.  Breed Critters to Advance.">
     <meta name="ROBOTS" content="INDEX, NOFOLLOW">
@@ -665,6 +666,8 @@
                             <button onclick="Export()">export game</button>
                             <button onclick="ShowImport()">import game</button>
                             <br /><br />
+                            <button id="darkModeButton" onclick="ToggleDarkMode()">dark mode</button>
+                            <br /><br />
                             <b>Battle Speed:</b> <span data-bind="text: battleTurnLength() / 20"></span> seconds<br />
                             <input style="width: 100%" type="range" min="2" max="60" data-bind="value: battleTurnLength">
                             <br /><br />
@@ -673,6 +676,7 @@
                                 <strong>1.2.1 - Dec 4th, 2026</strong><br />
                                 <ul>
                                     <li>Added hotkeys to the Royal Hatchery: B to boost, Q for Queen, K for King, W for workers, S for soldiers</li>
+                                    <li>Added dark mode, with a button on the How To Play tab</li>
                                 </ul>
                                 <strong>1.2 - Dec 3rd, 2026</strong><br />
                                 <ul>

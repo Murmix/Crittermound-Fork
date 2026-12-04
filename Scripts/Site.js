@@ -1,4 +1,18 @@
 
+// Dark mode: the colours are in Content/dark.css. Set here, before the page is drawn, so it doesn't flash white.
+function SetDarkMode(on) {
+    $('html').toggleClass('dark', on);
+    $('#darkModeButton').text(on ? 'light mode' : 'dark mode');
+}
+
+function ToggleDarkMode() {
+    var on = !$('html').hasClass('dark');
+    localStorage.setItem('darkMode', on ? 'on' : 'off');
+    SetDarkMode(on);
+}
+
+SetDarkMode(localStorage.getItem('darkMode') === 'on');
+
 $(document).ready(function () {
 
     setInterval(function () {

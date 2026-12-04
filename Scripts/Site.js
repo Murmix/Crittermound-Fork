@@ -50,6 +50,36 @@ $(document).ready(function () {
         game.MapSelect(ko.dataFor(this));
     });
 
+    // Send selected critters (or all of them, with shift) from both hatcheries to a job.
+    // Skips a hatchery with nothing to send, because Move would pick its top critter instead.
+    function MoveFromHatcheries(job, e) {
+        $.each({ Female: game.femaleMound, Male: game.maleMound }, function (name, mound) {
+            var critters = mound().filter(function (c) { return e.shiftKey || c.isSelected(); });
+            if (critters.length > 0) game.Move(job, name, game, e);
+        });
+    }
+
+    // Royal Hatchery hotkeys: B = boost, Q = new queen, K = new king,
+    // W = workers, S = soldiers, shift + W or S = all workers or soldiers.
+    // This file is loaded twice, so remove any earlier handler before adding it.
+    $(document).off('.hotkeys').on('keydown.hotkeys', function (e) {
+        if (e.ctrlKey || e.altKey || e.metaKey || e.originalEvent.repeat) return;
+        if ($(e.target).is('input, textarea, select') || !$('#tabs-hatchery').is(':visible')) return;
+
+        if (e.which === 87) MoveFromHatcheries('Worker', e);
+        if (e.which === 83 && !game.inBattle()) MoveFromHatcheries('Army', e);
+        if (e.shiftKey) return;
+
+        if (e.which === 66) game.Boost();
+        if (e.which === 81) game.Move('Mate', 'Female', game, e);
+        if (e.which === 75) game.Move('Mate', 'Male', game, e);
+    });
+
+    // Let go of the sort menus after a choice, so the hotkeys work straight away
+    $(document).on('change.hotkeys', '#tabs-hatchery select', function () {
+        this.blur();
+    });
+
     var shifted = false;
     $(document).on('keyup keydown', function (e) {
         if ((e.shiftKey || e.ctrlKey) && !shifted) {

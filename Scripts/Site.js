@@ -65,20 +65,37 @@ $(document).ready(function () {
     });
 
     // Send selected critters (or all of them, with shift) from both hatcheries to a job.
+    // With nothing selected, send the highest-scoring unlocked critter from either hatchery.
     // Skips a hatchery with nothing to send, because Move would pick its top critter instead.
     function MoveFromHatcheries(job, e) {
+        var all = game.femaleMound().concat(game.maleMound());
+        if (!e.shiftKey && !all.some(function (c) { return c.isSelected(); })) {
+            var best = null;
+            $.each(all, function (i, c) { if (!c.isLocked() && (best == null || c.score > best.score)) best = c; });
+            if (best == null) return;
+            best.isSelected(true);
+        }
         $.each({ Female: game.femaleMound, Male: game.maleMound }, function (name, mound) {
             var critters = mound().filter(function (c) { return e.shiftKey || c.isSelected(); });
             if (critters.length > 0) game.Move(job, name, game, e);
         });
     }
 
-    // Royal Hatchery hotkeys: B = boost, Q = new queen, K = new king,
-    // W = workers, S = soldiers, shift + W or S = all workers or soldiers.
+    // Hunt the next enemy now, as when the hunting timer on the Soldiers tab fills up
+    function HuntNow() {
+        if (!game.atWar() || game.inBattle()) return;
+        game.autoBattleClock(game.autoBattleTime);
+        if (game.map().SetRandomBattle()) game.StartBattle();
+    }
+
+    // Hotkeys. H = hunt, from any tab. In the Royal Hatchery: B = boost, Q = new queen,
+    // K = new king, W = workers, S = soldiers, shift + W or S = all workers or soldiers.
     // This file is loaded twice, so remove any earlier handler before adding it.
     $(document).off('.hotkeys').on('keydown.hotkeys', function (e) {
         if (e.ctrlKey || e.altKey || e.metaKey || e.originalEvent.repeat) return;
-        if ($(e.target).is('input, textarea, select') || !$('#tabs-hatchery').is(':visible')) return;
+        if ($(e.target).is('input, textarea, select')) return;
+        if (e.which === 72 && !e.shiftKey) HuntNow();
+        if (!$('#tabs-hatchery').is(':visible')) return;
 
         if (e.which === 87) MoveFromHatcheries('Worker', e);
         if (e.which === 83 && !game.inBattle()) MoveFromHatcheries('Army', e);
